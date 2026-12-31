@@ -1,164 +1,526 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Coming Soon | Ronnie & Sandy Ruffino</title>
-  <style>
-    :root {
-      --navy: #0a2540;
-      --deep-blue: #123a5f;
-      --gold: #c9a84c;
-      --light-gold: #e8d5a3;
-      --white: #ffffff;
-      --soft-white: #f8f6f2;
-    }
-
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
-    body {
-      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
-      background: linear-gradient(160deg, var(--navy) 0%, var(--deep-blue) 100%);
-      color: var(--soft-white);
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 2rem;
-      position: relative;
-      overflow: hidden;
-    }
-
-    /* Subtle wave pattern background */
-    body::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background-image: url("data:image/svg+xml,%3Csvg width='100' height='20' viewBox='0 0 100 20' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 10 Q 25 0 50 10 T 100 10' stroke='%23ffffff' stroke-opacity='0.05' fill='none' stroke-width='1'/%3E%3C/svg%3E");
-      background-size: 200px 40px;
-      opacity: 0.6;
-      pointer-events: none;
-    }
-
-    .container {
-      max-width: 720px;
-      position: relative;
-      z-index: 1;
-    }
-
-    .ship-icon {
-      font-size: 3.5rem;
-      margin-bottom: 1.5rem;
-      opacity: 0.9;
-    }
-
-    h1 {
-      font-size: clamp(2.8rem, 8vw, 4.5rem);
-      font-weight: 300;
-      letter-spacing: 0.15em;
-      text-transform: uppercase;
-      margin-bottom: 0.5rem;
-      color: var(--white);
-    }
-
-    .subtitle {
-      font-size: 1.4rem;
-      color: var(--light-gold);
-      letter-spacing: 0.08em;
-      margin-bottom: 2.5rem;
-      font-weight: 300;
-    }
-
-    .divider {
-      width: 80px;
-      height: 1px;
-      background: var(--gold);
-      margin: 0 auto 2.5rem;
-    }
-
-    .cruise-info {
-      background: rgba(255, 255, 255, 0.06);
-      backdrop-filter: blur(10px);
-      border: 1px solid rgba(201, 168, 76, 0.25);
-      border-radius: 12px;
-      padding: 2rem 2.5rem;
-      margin-bottom: 2.5rem;
-    }
-
-    .cruise-info h2 {
-      font-size: 1.1rem;
-      font-weight: 500;
-      color: var(--gold);
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      margin-bottom: 1rem;
-    }
-
-    .cruise-info p {
-      font-size: 1.15rem;
-      line-height: 1.7;
-      color: var(--soft-white);
-    }
-
-    .cruise-info strong {
-      color: var(--white);
-      font-weight: 500;
-    }
-
-    .coming-soon {
-      font-size: 1.25rem;
-      color: var(--light-gold);
-      letter-spacing: 0.1em;
-      margin-bottom: 1rem;
-    }
-
-    .footer {
-      margin-top: 3rem;
-      font-size: 0.9rem;
-      color: rgba(248, 246, 242, 0.6);
-      letter-spacing: 0.05em;
-    }
-
-    @media (max-width: 600px) {
-      .cruise-info {
-        padding: 1.5rem;
-      }
-      h1 {
-        letter-spacing: 0.08em;
-      }
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Silver Muse SM260914010 — Rome to Venice</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #121a28;
+    --navy-2: #1c2a3f;
+    --ink: #1c1914;
+    --cream: #f3eee4;
+    --paper: #e8e0d2;
+    --gold: #b8924a;
+    --gold-2: #d4b57a;
+    --muted: #6b6458;
+    --sea: #2f4a5c;
+    --rule: rgba(184,146,74,.45);
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: #0c1118;
+    color: var(--ink);
+    font-family: Outfit, "Segoe UI", sans-serif;
+    font-weight: 400;
+    font-size: 15px;
+    line-height: 1.45;
+  }
+  .poster {
+    width: 1100px;
+    margin: 0 auto;
+    background: var(--cream);
+  }
+  header.mast {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    min-height: 520px;
+    background: var(--navy);
+    color: var(--cream);
+  }
+  .mast-copy {
+    padding: 52px 48px 40px 56px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .kicker {
+    font-size: 11px;
+    letter-spacing: .28em;
+    text-transform: uppercase;
+    color: var(--gold-2);
+    font-weight: 500;
+  }
+  h1 {
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-weight: 600;
+    font-size: 68px;
+    line-height: .92;
+    margin: 18px 0 10px;
+    letter-spacing: -0.02em;
+  }
+  h1 em { font-style: italic; font-weight: 500; color: var(--gold-2); }
+  .sub {
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: 26px;
+    font-style: italic;
+    color: #d9d1c3;
+    margin: 0 0 28px;
+  }
+  .facts {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    border-top: 1px solid var(--rule);
+    padding-top: 22px;
+  }
+  .facts dt {
+    font-size: 10px;
+    letter-spacing: .22em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 6px;
+  }
+  .facts dd {
+    margin: 0;
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: 20px;
+    color: #f3eee4;
+  }
+  .mast-photo {
+    position: relative;
+    overflow: hidden;
+  }
+  .mast-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 58%;
+    display: block;
+  }
+  .mast-photo figcaption {
+    position: absolute;
+    left: 0; right: 0; bottom: 0;
+    padding: 28px 22px 18px;
+    background: linear-gradient(transparent, rgba(12,17,24,.85));
+    font-size: 12px;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: #f3eee4;
+  }
+  .route {
+    background: var(--navy-2);
+    color: var(--cream);
+    padding: 28px 56px 22px;
+  }
+  .route svg { width: 100%; height: auto; display: block; }
+  .click-hint {
+    margin: 16px 0 2px;
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-style: italic;
+    font-size: 22px;
+    color: var(--gold-2);
+  }
+  a.meta {
+    text-decoration: none;
+    color: inherit;
+    display: block;
+  }
+  a.meta:hover .dow,
+  a.meta:hover .date { color: var(--gold); }
+  a.meta:focus-visible {
+    outline: 1px solid var(--gold);
+    outline-offset: 4px;
+  }
+  .chapters {
+    padding: 8px 0 40px;
+  }
+  .chapter-label {
+    padding: 36px 56px 8px;
+    display: flex;
+    align-items: baseline;
+    gap: 18px;
+  }
+  .chapter-label span {
+    font-size: 11px;
+    letter-spacing: .28em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 500;
+  }
+  .chapter-label h2 {
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: 34px;
+    font-weight: 600;
+    margin: 0;
+  }
+  .day {
+    display: grid;
+    grid-template-columns: 120px 1fr 1.15fr;
+    gap: 28px;
+    padding: 22px 56px;
+    align-items: stretch;
+    border-top: 1px solid rgba(28,25,20,.08);
+  }
+  .day.sea {
+    background: var(--navy);
+    color: var(--cream);
+    border-top: none;
+    margin: 8px 0;
+    grid-template-columns: 120px 1fr;
+  }
+  .day.sea .meta .dow, .day.sea .place { color: var(--cream); }
+  .day.sea .note { color: #c9c2b6; }
+  .meta .dow {
+    font-size: 11px;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .meta .date {
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: 42px;
+    line-height: 1;
+    font-weight: 600;
+    margin: 4px 0 8px;
+  }
+  .meta .times {
+    font-size: 12px;
+    color: var(--muted);
+    letter-spacing: .04em;
+  }
+  .place h3 {
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: 30px;
+    font-weight: 600;
+    margin: 0 0 4px;
+    line-height: 1.1;
+  }
+  .place .country {
+    font-size: 12px;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 10px;
+  }
+  .note { color: #3f3a33; font-size: 14.5px; max-width: 36em; }
+  .photos {
+    display: grid;
+    gap: 8px;
+  }
+  .photos.two { grid-template-columns: 1fr 1fr; }
+  .photos img {
+    width: 100%;
+    height: 210px;
+    object-fit: cover;
+    display: block;
+  }
+  img[src*="venice-sanmarco"] { object-position: 50% 35%; }
+  .photos.tall img { height: 280px; }
+  .photos.hero img { height: 250px; }
+  img[src*="bari-sannicola"] { object-position: 50% 22%; }
+  .photos.empty {
+    align-self: center;
+    color: var(--muted);
+    font-size: 12px;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+  }
+  footer {
+    background: var(--navy);
+    color: #c9c2b6;
+    padding: 28px 56px 36px;
+    display: flex;
+    justify-content: space-between;
+    gap: 24px;
+    font-size: 12px;
+    letter-spacing: .06em;
+  }
+  footer strong { color: var(--gold-2); font-weight: 500; }
+  @page {
+    size: 1100px 5600px;
+    margin: 0;
+  }
+  @media print {
+    html, body { background: #0c1118; width: 1100px; }
+    .poster { width: 1100px; }
+  }
+</style>
 </head>
 <body>
-  <div class="container">
-    <div class="ship-icon">⚓</div>
-    
-    <h1>Coming Soon</h1>
-    <p class="subtitle">Ronnie & Sandy Ruffino</p>
-    
-    <div class="divider"></div>
-    
-    <div class="cruise-info">
-      <h2>Silver Muse</h2>
-      <p>
-        Stories, photos, and memories from our recent voyage<br>
-        aboard the <strong>Silver Muse</strong><br>
-        <strong>September 14–24</strong><br>
-        Mediterranean & Adriatic Seas<br>
-        Rome to Venice
-      </p>
+<div class="poster">
+  <header class="mast">
+    <div class="mast-copy">
+      <div>
+        <div class="kicker">Silversea &nbsp;·&nbsp; Voyage SM260914010</div>
+        <h1>Silver Muse<br><em>Rome to Venice</em></h1>
+        <p class="sub">Mediterranean &amp; Adriatic &nbsp;·&nbsp; 14–24 September 2026</p>
+      </div>
+      <dl class="facts">
+        <div><dt>Ship</dt><dd>Silver Muse</dd></div>
+        <div><dt>Span</dt><dd>12–26 September</dd></div>
+        <div><dt>Countries</dt><dd>Italy, Montenegro, Croatia</dd></div>
+        <div><dt>Embark</dt><dd>Civitavecchia, 19:00</dd></div>
+        <div><dt>Disembark</dt><dd>Fusina, 07:00</dd></div>
+        <div><dt>Sea day</dt><dd>Friday 18 September</dd></div>
+      </dl>
     </div>
-    
-    <p class="coming-soon">A full account of the journey is on the way.</p>
-    
-    <div class="footer">
-      randsruffino.org
+    <figure class="mast-photo">
+      <img src="IMG_9566_cleaned.png" alt="Silver Muse at the pier">
+      <figcaption>Silver Muse</figcaption>
+    </figure>
+  </header>
+
+  <section class="route" aria-label="Voyage route">
+    <svg viewBox="0 0 990 132" xmlns="http://www.w3.org/2000/svg">
+      <text x="0" y="18" fill="#d4b57a" font-family="Outfit, sans-serif" font-size="11" letter-spacing="3">THE LINE</text>
+      <path d="M20 64 C 90 64, 110 64, 160 64 S 250 52, 300 64 S 390 86, 450 64 S 530 40, 590 58 S 680 88, 740 64 S 850 40, 970 58" fill="none" stroke="#b8924a" stroke-width="1.6"/>
+      <g fill="#f3eee4" font-family="Outfit, sans-serif" font-size="10" letter-spacing=".6">
+        <g transform="translate(20,64)"><circle r="4.5" fill="#d4b57a"/><text y="22" x="-14">Rome</text></g>
+        <g transform="translate(120,64)"><circle r="4.5" fill="#d4b57a"/><text y="22" x="-22">Naples</text></g>
+        <g transform="translate(220,58)"><circle r="4.5" fill="#d4b57a"/><text y="22" x="-26">Palermo</text></g>
+        <g transform="translate(330,72)"><circle r="4.5" fill="#d4b57a"/><text y="22" x="-18">Naxos</text></g>
+        <g transform="translate(430,78)"><circle r="3.5" fill="#6b7c8a"/><text y="22" x="-22" fill="#9aa7b3">At sea</text></g>
+        <g transform="translate(530,48)"><circle r="4.5" fill="#d4b57a"/><text y="22" x="-16">Kotor</text></g>
+        <g transform="translate(620,70)"><circle r="4.5" fill="#d4b57a"/><text y="22" x="-28">Dubrovnik</text><text y="36" x="-32" fill="#9aa7b3" font-size="9">Medjugorje</text></g>
+        <g transform="translate(730,64)"><circle r="4.5" fill="#d4b57a"/><text y="22" x="-12">Bari</text></g>
+        <g transform="translate(830,48)"><circle r="4.5" fill="#d4b57a"/><text y="22" x="-14">Hvar</text></g>
+        <g transform="translate(900,56)"><circle r="4.5" fill="#d4b57a"/><text y="22" x="-16">Zadar</text></g>
+        <g transform="translate(970,58)"><circle r="4.5" fill="#d4b57a"/><text y="22" x="-22">Venice</text></g>
+      </g>
+    </svg>
+    <p class="click-hint">Click on the dates below to see pictures from that day</p>
+  </section>
+
+  <main class="chapters">
+    <div class="chapter-label">
+      <span>I · 12–14 September</span>
+      <h2>Pre-cruise, Rome</h2>
     </div>
-  </div>
+
+    <article class="day">
+      <a class="meta" href="12.html">
+        <div class="dow">Saturday</div>
+        <div class="date">12</div>
+        <div class="times">Arrive Rome</div>
+      </a>
+      <div class="place">
+        <h3>Rome</h3>
+        <div class="country">Italy · pre-cruise</div>
+        <p class="note">First evening in the city. Santa Maria Maggiore — gold mosaics, the round window looking out on the Esquiline, the basilica that would frame the stay.</p>
+      </div>
+      <div class="photos hero"><img src="rome-mosaic.jpg" alt="Mosaics and round window, Santa Maria Maggiore"></div>
+    </article>
+
+    <article class="day">
+      <a class="meta" href="13.html">
+        <div class="dow">Sunday</div>
+        <div class="date">13</div>
+        <div class="times">Rome, full day</div>
+      </a>
+      <div class="place">
+        <h3>Rome</h3>
+        <div class="country">Italy · Vatican &amp; the city</div>
+        <p class="note">A day in the city. The Trevi in full sun — columns, tritons, and the fall of water against a hard September sky.</p>
+      </div>
+      <div class="photos hero"><img src="rome-trevi.jpg" alt="Trevi Fountain"></div>
+    </article>
+
+    <article class="day">
+      <a class="meta" href="14.html">
+        <div class="dow">Monday</div>
+        <div class="date">14</div>
+        <div class="times">Rome morning<br>Sail 19:00</div>
+      </a>
+      <div class="place">
+        <h3>Rome → Civitavecchia</h3>
+        <div class="country">Italy · embark Silver Muse</div>
+        <p class="note">St Peter’s in the morning — Bernini’s baldachin, the Confessio, the press of the nave. Then the drive to Civitavecchia. Ship sails at 19:00 into a red Tyrrhenian sunset.</p>
+      </div>
+      <div class="photos two">
+        <img src="rome-stpeters.jpg" alt="St Peter’s Basilica interior">
+        <img src="embark.jpg" alt="Sunset on deck at sailing">
+      </div>
+    </article>
+
+    <div class="chapter-label">
+      <span>II · 14–24 September</span>
+      <h2>The voyage</h2>
+    </div>
+
+    <article class="day">
+      <a class="meta" href="15.html">
+        <div class="dow">Tuesday</div>
+        <div class="date">15</div>
+        <div class="times">08:00 – 18:00</div>
+      </a>
+      <div class="place">
+        <h3>Naples · Positano</h3>
+        <div class="country">Italy · Amalfi Coast</div>
+        <p class="note">Dawn over the harbor lighthouse, Vesuvius faint on the horizon. The day is not the city — it is Positano: cliff houses in ochre and rose, the tiled dome, the beach umbrellas, the boats.</p>
+      </div>
+      <div class="photos two">
+        <img src="naples.jpg" alt="Naples harbor lighthouse at dawn">
+        <img src="positano.jpg" alt="Positano hillside and beach">
+      </div>
+    </article>
+
+    <article class="day">
+      <a class="meta" href="16.html">
+        <div class="dow">Wednesday</div>
+        <div class="date">16</div>
+        <div class="times">08:00 – 19:00</div>
+      </a>
+      <div class="place">
+        <h3>Palermo</h3>
+        <div class="country">Sicily, Italy</div>
+        <p class="note">The cathedral under a blank blue sky: Arab-Norman stone, the green dome, palms along the piazza. Inside, silver and scarlet at the altar.</p>
+      </div>
+      <div class="photos hero"><img src="palermo.jpg" alt="Palermo Cathedral"></div>
+    </article>
+
+    <article class="day">
+      <a class="meta" href="17.html">
+        <div class="dow">Thursday</div>
+        <div class="date">17</div>
+        <div class="times">08:00 – 18:00</div>
+      </a>
+      <div class="place">
+        <h3>Giardini Naxos · Catania</h3>
+        <div class="country">Sicily, Italy</div>
+        <p class="note">Port of call is Giardini Naxos, for Taormina and Etna country. The photographs are Catania: lava-stone ruins of the amphitheatre, and the fruit market — figs, melons, a crate stamped SICILIA.</p>
+      </div>
+      <div class="photos two">
+        <img src="catania-ruins.jpg" alt="Roman amphitheatre ruins, Catania">
+        <img src="catania-market.jpg" alt="Fruit market, Catania">
+      </div>
+    </article>
+
+    <article class="day sea">
+      <div class="meta">
+        <div class="dow">Friday</div>
+        <div class="date">18</div>
+        <div class="times">Adriatic</div>
+      </div>
+      <div class="place">
+        <h3>At sea</h3>
+        <div class="country">No photographs · sea day</div>
+        <p class="note">The ship leaves Sicily astern and crosses toward Montenegro. Nothing in the camera roll is dated the 18th — the one empty day, as the itinerary promised.</p>
+      </div>
+    </article>
+
+    <article class="day">
+      <a class="meta" href="19.html">
+        <div class="dow">Saturday</div>
+        <div class="date">19</div>
+        <div class="times">08:00 – 19:00</div>
+      </a>
+      <div class="place">
+        <h3>Kotor</h3>
+        <div class="country">Montenegro</div>
+        <p class="note">First light on the bay: mountains in silhouette, the town a thin gold line on the water. Later the stone streets of the old town, and the white cross on the hillside above.</p>
+      </div>
+      <div class="photos hero"><img src="kotor-dawn.jpg" alt="Dawn over the Bay of Kotor"></div>
+    </article>
+
+    <article class="day">
+      <a class="meta" href="20.html">
+        <div class="dow">Sunday</div>
+        <div class="date">20</div>
+        <div class="times">08:00 – 19:00</div>
+      </a>
+      <div class="place">
+        <h3>Dubrovnik · Medjugorje</h3>
+        <div class="country">Croatia / Bosnia and Herzegovina</div>
+        <p class="note">Port of call is Dubrovnik. No photographs of the old city. Inland to Medjugorje — St James, the Risen Christ, a hillside mosaic shrine.</p>
+      </div>
+      <div class="photos hero"><img src="medjugorje.jpg" alt="Mosaic shrine, Medjugorje"></div>
+    </article>
+
+    <article class="day">
+      <a class="meta" href="21.html">
+        <div class="dow">Monday</div>
+        <div class="date">21</div>
+        <div class="times">08:00 – 22:00</div>
+      </a>
+      <div class="place">
+        <h3>Bari</h3>
+        <div class="country">Italy</div>
+        <p class="note">The ship is in Bari. Bari Vecchia and the Basilica of Saint Nicholas.</p>
+      </div>
+      <div class="photos hero"><img src="bari-sannicola.jpg" alt="Basilica of Saint Nicholas, Bari"></div>
+    </article>
+
+    <article class="day">
+      <a class="meta" href="22.html">
+        <div class="dow">Tuesday</div>
+        <div class="date">22</div>
+        <div class="times">08:00 – 18:30</div>
+      </a>
+      <div class="place">
+        <h3>Hvar</h3>
+        <div class="country">Croatia</div>
+        <p class="note">The harbour in morning light: small boats, the campanile, stone promenade. An island day, then back aboard before dusk.</p>
+      </div>
+      <div class="photos hero"><img src="hvar.jpg" alt="Hvar harbour"></div>
+    </article>
+
+    <article class="day">
+      <a class="meta" href="23.html">
+        <div class="dow">Wednesday</div>
+        <div class="date">23</div>
+        <div class="times">08:00 – 18:00</div>
+      </a>
+      <div class="place">
+        <h3>Zadar</h3>
+        <div class="country">Croatia</div>
+        <p class="note">The Riva along the water, shade trees, the peninsula reaching into the Adriatic. Last full day of the cruise.</p>
+      </div>
+      <div class="photos hero"><img src="zadar.jpg" alt="Zadar waterfront"></div>
+    </article>
+
+    <article class="day">
+      <a class="meta" href="24.html">
+        <div class="dow">Thursday</div>
+        <div class="date">24</div>
+        <div class="times">Arrive 07:00</div>
+      </a>
+      <div class="place">
+        <h3>Fusina · Venice</h3>
+        <div class="country">Italy · disembark</div>
+        <p class="note">Silver Muse docks at Fusina at 07:00. Into the lagoon: St Mark’s façade, gold mosaic in the lunette, then the first canals of the stay.</p>
+      </div>
+      <div class="photos hero"><img src="venice-sanmarco.jpg" alt="Basilica di San Marco"></div>
+    </article>
+
+    <div class="chapter-label">
+      <span>III · 24–26 September</span>
+      <h2>Post-cruise, Venice</h2>
+    </div>
+
+    <article class="day">
+      <a class="meta" href="24-26.html">
+        <div class="dow">Thu–Sat</div>
+        <div class="date">24–26</div>
+        <div class="times">Two nights ashore</div>
+      </a>
+      <div class="place">
+        <h3>Venice</h3>
+        <div class="country">Italy · JW Marriott &amp; the water</div>
+        <p class="note">After the ship, two days in the city: San Marco, a gondola named Celeste, gardens and a water taxi. Last frame dated 26 Sep, 5:30 in the morning.</p>
+      </div>
+      <div class="photos hero"><img src="venice-gondola.jpg" alt="Gondola Celeste on a Venice canal"></div>
+    </article>
+  </main>
+
+  <footer>
+    <div>Silver Muse &nbsp;·&nbsp; SM260914010 &nbsp;·&nbsp; Civitavecchia (Rome) to Fusina (Venice)</div>
+    <div>Times from the published voyage itinerary. Photographs from the trip, 12–26 Sep 2026. <strong>No images for 18 Sep (sea day).</strong></div>
+  </footer>
+</div>
 </body>
 </html>

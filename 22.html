@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hvar · 22 Sep 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy: #121a28;
+  --navy-2: #1c2a3f;
+  --ink: #1c1914;
+  --cream: #f3eee4;
+  --gold: #b8924a;
+  --gold-2: #d4b57a;
+  --muted: #6b6458;
+  --rule: rgba(184,146,74,.45);
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  background: #0c1118;
+  color: var(--ink);
+  font-family: Outfit, "Segoe UI", sans-serif;
+  font-weight: 400;
+  font-size: 15px;
+  line-height: 1.45;
+}
+a { color: inherit; }
+.page {
+  max-width: 1180px;
+  margin: 0 auto;
+  background: var(--cream);
+  min-height: 100vh;
+}
+.top {
+  background: var(--navy);
+  color: var(--cream);
+  padding: 18px 36px 0;
+}
+.crumb {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  align-items: center;
+  font-size: 11px;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  color: var(--gold-2);
+}
+.crumb a { text-decoration: none; border-bottom: 1px solid transparent; }
+.crumb a:hover { border-bottom-color: var(--gold-2); }
+.mast {
+  display: grid;
+  grid-template-columns: 140px 1fr auto;
+  gap: 28px;
+  padding: 28px 36px 32px;
+  align-items: end;
+}
+.meta .dow {
+  font-size: 11px;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: var(--gold-2);
+}
+.meta .date {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 72px;
+  line-height: .85;
+  font-weight: 600;
+  margin: 4px 0 0;
+}
+.place h1 {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-weight: 600;
+  font-size: 42px;
+  line-height: 1.05;
+  margin: 0 0 6px;
+}
+.place .country {
+  font-size: 12px;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 10px;
+}
+.place .note { color: #d9d1c3; max-width: 38em; font-size: 14.5px; margin: 0; }
+.side {
+  text-align: right;
+  font-size: 13px;
+  color: #c9c2b6;
+}
+.side .count {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 36px;
+  color: var(--cream);
+  display: block;
+  line-height: 1;
+}
+.navdays {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 14px 36px 16px;
+  background: var(--navy-2);
+}
+.navdays a, .navdays span {
+  display: inline-flex;
+  min-width: 44px;
+  height: 36px;
+  align-items: center;
+  justify-content: center;
+  padding: 0 10px;
+  text-decoration: none;
+  font-size: 12px;
+  letter-spacing: .08em;
+  color: #c9c2b6;
+  border: 1px solid rgba(212,181,122,.25);
+}
+.navdays a:hover { color: var(--cream); border-color: var(--gold-2); }
+.navdays .here {
+  background: var(--gold);
+  color: var(--navy);
+  border-color: var(--gold);
+  font-weight: 500;
+}
+.gallery {
+  padding: 28px 36px 48px;
+}
+.section-label {
+  font-size: 11px;
+  letter-spacing: .24em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin: 8px 0 14px;
+  font-weight: 500;
+}
+.grid {
+  columns: 3;
+  column-gap: 12px;
+}
+figure {
+  break-inside: avoid;
+  margin: 0 0 12px;
+  background: #e8e0d2;
+}
+figure a { display: block; }
+figure img {
+  width: 100%;
+  height: auto;
+  display: block;
+  vertical-align: middle;
+}
+figcaption {
+  padding: 8px 10px 12px;
+  font-size: 12.5px;
+  letter-spacing: .01em;
+  color: #4a453e;
+  line-height: 1.4;
+}
+figcaption .when {
+  display: block;
+  font-size: 11px;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 3px;
+}
+.pager {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 0 36px 40px;
+}
+.pager a {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  font-size: 12px;
+  color: var(--navy);
+  border-bottom: 1px solid var(--gold);
+}
+.pager .gone { visibility: hidden; }
+footer {
+  background: var(--navy);
+  color: #c9c2b6;
+  padding: 22px 36px 28px;
+  font-size: 12px;
+  letter-spacing: .06em;
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+}
+footer strong { color: var(--gold-2); font-weight: 500; }
+.lb {
+  position: fixed;
+  inset: 0;
+  background: rgba(12,17,24,.94);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  z-index: 20;
+}
+.lb.open { display: flex; }
+.lb img { max-width: min(96vw, 1400px); max-height: 92vh; }
+.lb button {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  min-width: 44px;
+  min-height: 44px;
+  background: transparent;
+  color: var(--cream);
+  border: 1px solid var(--gold);
+  font-size: 22px;
+  cursor: pointer;
+}
+@media (max-width: 900px) {
+  .mast { grid-template-columns: 1fr; gap: 12px; }
+  .side { text-align: left; }
+  .grid { columns: 2; }
+  .meta .date { font-size: 56px; }
+}
+@media (max-width: 560px) {
+  .grid { columns: 1; }
+  .top, .mast, .navdays, .gallery, .pager, footer { padding-left: 18px; padding-right: 18px; }
+}
+
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="top">
+    <div class="crumb">
+      <a href="index.html">Silver Muse · SM260914010</a>
+      <span>12–26 September 2026</span>
+    </div>
+    <div class="mast">
+      <div class="meta">
+        <div class="dow">Tuesday</div>
+        <div class="date">22</div>
+      </div>
+      <div class="place">
+        <h1>Hvar</h1>
+        <div class="country">Croatia</div>
+        <p class="note">The harbour in morning light: small boats, the campanile, stone promenade. An island day, then back aboard before dusk.</p>
+      </div>
+      <div class="side">
+        <span class="count">28</span>
+        photographs<br>08:00 – 18:30
+      </div>
+    </div>
+  </header>
+  <nav class="navdays" aria-label="Days">
+    <a href="12.html">12</a>
+    <a href="13.html">13</a>
+    <a href="14.html">14</a>
+    <a href="15.html">15</a>
+    <a href="16.html">16</a>
+    <a href="17.html">17</a>
+    <a href="18.html">18</a>
+    <a href="19.html">19</a>
+    <a href="20.html">20</a>
+    <a href="21.html">21</a>
+    <span class="here">22</span>
+    <a href="23.html">23</a>
+    <a href="24.html">24</a>
+    <a href="24-26.html">24–26</a>
+  </nav>
+  <main class="gallery">
+    <div class="grid">
+      
+<figure>
+        <a href="Photo%20Sep%2022%202026%2C%209%2017%2048%20AM.jpg" data-full="Photo%20Sep%2022%202026%2C%209%2017%2048%20AM.jpg" class="shot">
+          <img src="Photo%20Sep%2022%202026%2C%209%2017%2048%20AM.jpg" alt="Boats fill Hvar harbour beside a stone promenade, with a church tower beyond." loading="lazy">
+        </a>
+        <figcaption><span class="when">9:17 am</span> Boats fill Hvar harbour beside a stone promenade, with a church tower beyond.</figcaption>
+      </figure>      <figure>
+        <a href="Photo%20Sep%2022%202026%2C%209%2023%2015%20AM.jpg" data-full="Photo%20Sep%2022%202026%2C%209%2023%2015%20AM.jpg" class="shot">
+          <img src="Photo%20Sep%2022%202026%2C%209%2023%2015%20AM.jpg" alt="The tour boat Ema from Split docks in Hvar harbour beneath the cathedral tower." loading="lazy">
+        </a>
+        <figcaption><span class="when">9:23 am</span> The tour boat Ema from Split docks in Hvar harbour beneath the cathedral tower.</figcaption>
+      </figure>      <figure>
+        <a href="Photo%20Sep%2022%202026%2C%209%2023%2059%20AM.jpg" data-full="Photo%20Sep%2022%202026%2C%209%2023%2059%20AM.jpg" class="shot">
+          <img src="Photo%20Sep%2022%202026%2C%209%2023%2059%20AM.jpg" alt="Visitors walk toward Hotel Palace Hvar with Španjola Fortress on the hill above." loading="lazy">
+        </a>
+        <figcaption><span class="when">9:23 am</span> Visitors walk toward Hotel Palace Hvar with Španjola Fortress on the hill above.</figcaption>
+      </figure>      <figure>
+        <a href="Photo%20Sep%2022%202026%2C%209%2027%2001%20AM.jpg" data-full="Photo%20Sep%2022%202026%2C%209%2027%2001%20AM.jpg" class="shot">
+          <img src="Photo%20Sep%2022%202026%2C%209%2027%2001%20AM.jpg" alt="People cross Hvar&#x27;s main square before St. Stephen&#x27;s Cathedral and its bell tower." loading="lazy">
+        </a>
+        <figcaption><span class="when">9:27 am</span> People cross Hvar&#x27;s main square before St. Stephen&#x27;s Cathedral and its bell tower.</figcaption>
+      </figure>      <figure>
+        <a href="Photo%20Sep%2022%202026%2C%209%2044%2055%20AM.jpg" data-full="Photo%20Sep%2022%202026%2C%209%2044%2055%20AM.jpg" class="shot">
+          <img src="Photo%20Sep%2022%202026%2C%209%2044%2055%20AM.jpg" alt="Stone steps descend between white walls toward the sea and a small island." loading="lazy">
+        </a>
+        <figcaption><span class="when">9:44 am</span> Stone steps descend between white walls toward the sea and a small island.</figcaption>
+      </figure>      <figure>
+        <a href="Photo%20Sep%2022%202026%2C%209%2046%2038%20AM.jpg" data-full="Photo%20Sep%2022%202026%2C%209%2046%2038%20AM.jpg" class="shot">
+          <img src="Photo%20Sep%2022%202026%2C%209%2046%2038%20AM.jpg" alt="Sandy stands at a fortress railing above Hvar&#x27;s harbour, boats, and red rooftops." loading="lazy">
+        </a>
+        <figcaption><span class="when">9:46 am</span> Sandy stands at a fortress railing above Hvar&#x27;s harbour, boats, and red rooftops.</figcaption>
+      </figure>      <figure>
+        <a href="Photo%20Sep%2022%202026%2C%209%2047%2013%20AM.jpg" data-full="Photo%20Sep%2022%202026%2C%209%2047%2013%20AM.jpg" class="shot">
+          <img src="Photo%20Sep%2022%202026%2C%209%2047%2013%20AM.jpg" alt="Visitors gather on Fortica&#x27;s terrace as a Croatian flag flies over the stone keep." loading="lazy">
+        </a>
+        <figcaption><span class="when">9:47 am</span> Visitors gather on Fortica&#x27;s terrace as a Croatian flag flies over the stone keep.</figcaption>
+      </figure>      <figure>
+        <a href="Photo%20Sep%2022%202026%2C%209%2049%2025%20AM.jpg" data-full="Photo%20Sep%2022%202026%2C%209%2049%2025%20AM.jpg" class="shot">
+          <img src="Photo%20Sep%2022%202026%2C%209%2049%2025%20AM.jpg" alt="Hvar town and the harbour appear through a stone fortress embrasure toward the sea." loading="lazy">
+        </a>
+        <figcaption><span class="when">9:49 am</span> Hvar town and the harbour appear through a stone fortress embrasure toward the sea.</figcaption>
+      </figure>      <figure>
+        <a href="Photo%20Sep%2022%202026%2C%209%2052%2022%20AM.jpg" data-full="Photo%20Sep%2022%202026%2C%209%2052%2022%20AM.jpg" class="shot">
+          <img src="Photo%20Sep%2022%202026%2C%209%2052%2022%20AM.jpg" alt="Hvar&#x27;s red-roofed town and harbour spread below a fortress under a clear sky." loading="lazy">
+        </a>
+        <figcaption><span class="when">9:52 am</span> Hvar&#x27;s red-roofed town and harbour spread below a fortress under a clear sky.</figcaption>
+      </figure>      <figure>
+        <a href="Photo%20Sep%2022%202026%2C%209%2052%2040%20AM.jpg" data-full="Photo%20Sep%2022%202026%2C%209%2052%2040%20AM.jpg" class="shot">
+          <img src="Photo%20Sep%2022%202026%2C%209%2052%2040%20AM.jpg" alt="A white cruise ship sits in a blue bay beyond a hillside of green trees." loading="lazy">
+        </a>
+        <figcaption><span class="when">9:52 am</span> A white cruise ship sits in a blue bay beyond a hillside of green trees.</figcaption>
+      </figure>      <figure>
+        <a href="Photo%20Sep%2022%202026%2C%209%2053%2045%20AM.jpg" data-full="Photo%20Sep%2022%202026%2C%209%2053%2045%20AM.jpg" class="shot">
+          <img src="Photo%20Sep%2022%202026%2C%209%2053%2045%20AM.jpg" alt="Sailboats anchor in a blue bay beside a low green island under scattered clouds." loading="lazy">
+        </a>
+        <figcaption><span class="when">9:53 am</span> Sailboats anchor in a blue bay beside a low green island under scattered clouds.</figcaption>
+      </figure>      <figure>
+        <a href="Photo%20Sep%2022%202026%2C%209%2054%2016%20AM.jpg" data-full="Photo%20Sep%2022%202026%2C%209%2054%2016%20AM.jpg" class="shot">
+          <img src="Photo%20Sep%2022%202026%2C%209%2054%2016%20AM.jpg" alt="Ronnie stands on Fortica&#x27;s ramparts beneath a Croatian flag on a stone keep." loading="lazy">
+        </a>
+        <figcaption><span class="when">9:54 am</span> Ronnie stands on Fortica&#x27;s ramparts beneath a Croatian flag on a stone keep.</figcaption>
+      </figure>      <figure>
+        <a href="Photo%20Sep%2022%202026%2C%209%2054%2049%20AM.jpg" data-full="Photo%20Sep%2022%202026%2C%209%2054%2049%20AM.jpg" class="shot">
+          <img src="Photo%20Sep%2022%202026%2C%209%2054%2049%20AM.jpg" alt="Small boats cut wakes across deep blue water seen from high above." loading="lazy">
+        </a>
+        <figcaption><span class="when">9:54 am</span> Small boats cut wakes across deep blue water seen from high above.</figcaption>
+      </figure>      <figure>
+        <a href="Photo%20Sep%2022%202026%2C%209%2057%2003%20AM.jpg" data-full="Photo%20Sep%2022%202026%2C%209%2057%2003%20AM.jpg" class="shot">
+          <img src="Photo%20Sep%2022%202026%2C%209%2057%2003%20AM.jpg" alt="A slender stone bell tower with a pointed spire rises among Hvar&#x27;s hillside houses." loading="lazy">
+        </a>
+        <figcaption><span class="when">9:57 am</span> A slender stone bell tower with a pointed spire rises among Hvar&#x27;s hillside houses.</figcaption>
+      </figure>      <figure>
+        <a href="Photo%20Sep%2022%202026%2C%2010%2000%2055%20AM.jpg" data-full="Photo%20Sep%2022%202026%2C%2010%2000%2055%20AM.jpg" class="shot">
+          <img src="Photo%20Sep%2022%202026%2C%2010%2000%2055%20AM.jpg" alt="Sandy stands beside an old cannon in a stone fortress embrasure overlooking the sea." loading="lazy">
+        </a>
+        <figcaption><span class="when">10:00 am</span> Sandy stands beside an old cannon in a stone fortress embrasure overlooking the sea.</figcaption>
+      </figure>      <figure>
+        <a href="Photo%20Sep%2022%202026%2C%2010%2049%2003%20AM.jpg" data-full="Photo%20Sep%2022%202026%2C%2010%2049%2003%20AM.jpg" class="shot">
+          <img src="Photo%20Sep%2022%202026%2C%2010%2049%2003%20AM.jpg" alt="Outdoor cafe tables and potted olive trees line a stone plaza under a retractable awning." loading="lazy">
+        </a>
+        <figcaption><span class="when">10:49 am</span> Outdoor cafe tables and potted olive trees line a stone plaza under a retractable awning.</figcaption>
+      </figure>      <figure>
+        <a href="Photo%20Sep%2022%202026%2C%2010%2049%2028%20AM.jpg" data-full="Photo%20Sep%2022%202026%2C%2010%2049%2028%20AM.jpg" class="shot">
+          <img src="Photo%20Sep%2022%202026%2C%2010%2049%2028%20AM.jpg" alt="Bicycles rest beside cafe tables on a sunlit cobbled street between stone houses." loading="lazy">
+        </a>
+        <figcaption><span class="when">10:49 am</span> Bicycles rest beside cafe tables on a sunlit cobbled street between stone houses.</figcaption>
+      </figure>      <figure>
+        <a href="Photo%20Sep%2022%202026%2C%2010%2052%2010%20AM.jpg" data-full="Photo%20Sep%2022%202026%2C%2010%2052%2010%20AM.jpg" class="shot">
+          <img src="Photo%20Sep%2022%202026%2C%2010%2052%2010%20AM.jpg" alt="A bilingual plaque for the Church of St. Stephen hangs on a rough stone wall." loading="lazy">
+        </a>
+        <figcaption><span class="when">10:52 am</span> A bilingual plaque for the Church of St. Stephen hangs on a rough stone wall.</figcaption>
+      </figure>      <figure>
+        <a href="Photo%20Sep%2022%202026%2C%2010%2052%2056%20AM.jpg" data-full="Photo%20Sep%2022%202026%2C%2010%2052%2056%20AM.jpg" class="shot">
+          <img src="Photo%20Sep%2022%202026%2C%2010%2052%2056%20AM.jpg" alt="A stone house on Trg Sv. Stjepana shows a balcony, shutters, and a brown door." loading="lazy">
+        </a>
+        <figcaption><span class="when">10:52 am</span> A stone house on Trg Sv. Stjepana shows a balcony, shutters, and a brown door.</figcaption>
+      </figure>      <figure>
+        <a href="Photo%20Sep%2022%202026%2C%2010%2054%2015%20AM.jpg" data-full="Photo%20Sep%2022%202026%2C%2010%2054%2015%20AM.jpg" class="shot">
+          <img src="Photo%20Sep%2022%202026%2C%2010%2054%2015%20AM.jpg" alt="Visitors walk past the baroque stone facade of Hvar&#x27;s Church of St. Stephen." loading="lazy">
+        </a>
+        <figcaption><span class="when">10:54 am</span> Visitors walk past the baroque stone facade of Hvar&#x27;s Church of St. Stephen.</figcaption>
+      </figure>      <figure>
+        <a href="Photo%20Sep%2022%202026%2C%2010%2054%2059%20AM.jpg" data-full="Photo%20Sep%2022%202026%2C%2010%2054%2059%20AM.jpg" class="shot">
+          <img src="Photo%20Sep%2022%202026%2C%2010%2054%2059%20AM.jpg" alt="A blue scooter parks beside a flowering tree near a white church door." loading="lazy">
+        </a>
+        <figcaption><span class="when">10:54 am</span> A blue scooter parks beside a flowering tree near a white church door.</figcaption>
+      </figure>      <figure>
+        <a href="Photo%20Sep%2022%202026%2C%2010%2058%2036%20AM.jpg" data-full="Photo%20Sep%2022%202026%2C%2010%2058%2036%20AM.jpg" class="shot">
+          <img src="Photo%20Sep%2022%202026%2C%2010%2058%2036%20AM.jpg" alt="Small quote canvases and joke prints hang in rows on a shop display." loading="lazy">
+        </a>
+        <figcaption><span class="when">10:58 am</span> Small quote canvases and joke prints hang in rows on a shop display.</figcaption>
+      </figure>      <figure>
+        <a href="Photo%20Sep%2022%202026%2C%2010%2059%2058%20AM.jpg" data-full="Photo%20Sep%2022%202026%2C%2010%2059%2058%20AM.jpg" class="shot">
+          <img src="Photo%20Sep%2022%202026%2C%2010%2059%2058%20AM.jpg" alt="A yellow island-shaped History Gossip Tour sign hangs on a stone wall." loading="lazy">
+        </a>
+        <figcaption><span class="when">10:59 am</span> A yellow island-shaped History Gossip Tour sign hangs on a stone wall.</figcaption>
+      </figure>      <figure>
+        <a href="Photo%20Sep%2022%202026%2C%2011%2006%2005%20AM.jpg" data-full="Photo%20Sep%2022%202026%2C%2011%2006%2005%20AM.jpg" class="shot">
+          <img src="Photo%20Sep%2022%202026%2C%2011%2006%2005%20AM.jpg" alt="A bronze bust of Petar Hektorović stands on a pedestal in a stone square." loading="lazy">
+        </a>
+        <figcaption><span class="when">11:06 am</span> A bronze bust of Petar Hektorović stands on a pedestal in a stone square.</figcaption>
+      </figure>      <figure>
+        <a href="Photo%20Sep%2022%202026%2C%2011%2006%2037%20AM.jpg" data-full="Photo%20Sep%2022%202026%2C%2011%2006%2037%20AM.jpg" class="shot">
+          <img src="Photo%20Sep%2022%202026%2C%2011%2006%2037%20AM.jpg" alt="Palm trees and cafe tables line a wide stone promenade toward a green hill." loading="lazy">
+        </a>
+        <figcaption><span class="when">11:06 am</span> Palm trees and cafe tables line a wide stone promenade toward a green hill.</figcaption>
+      </figure>      <figure>
+        <a href="Photo%20Sep%2022%202026%2C%2011%2008%2041%20AM.jpg" data-full="Photo%20Sep%2022%202026%2C%2011%2008%2041%20AM.jpg" class="shot">
+          <img src="Photo%20Sep%2022%202026%2C%2011%2008%2041%20AM.jpg" alt="Ancient amphorae lie piled in sand in a museum display about Duboka Bay." loading="lazy">
+        </a>
+        <figcaption><span class="when">11:08 am</span> Ancient amphorae lie piled in sand in a museum display about Duboka Bay.</figcaption>
+      </figure>      <figure>
+        <a href="Photo%20Sep%2022%202026%2C%2012%2039%2004%20PM.jpg" data-full="Photo%20Sep%2022%202026%2C%2012%2039%2004%20PM.jpg" class="shot">
+          <img src="Photo%20Sep%2022%202026%2C%2012%2039%2004%20PM.jpg" alt="Our excursion for the day was a charming Croatian farm-to-table brunch at a local winery surrounded by olive trees. We enjoyed a wine tasting along with meat, cheese, and olives." loading="lazy">
+        </a>
+        <figcaption><span class="when">12:39 pm</span> Our excursion for the day was a charming Croatian farm-to-table brunch at a local winery surrounded by olive trees. We enjoyed a wine tasting along with meat, cheese, and olives.</figcaption>
+      </figure>      <figure>
+        <a href="Photo%20Sep%2022%202026%2C%209%2049%2043%20PM.jpg" data-full="Photo%20Sep%2022%202026%2C%209%2049%2043%20PM.jpg" class="shot">
+          <img src="Photo%20Sep%2022%202026%2C%209%2049%2043%20PM.jpg" alt="A cruise itinerary map on a TV marks Hvar among ports from Rome to Venice." loading="lazy">
+        </a>
+        <figcaption><span class="when">9:49 pm</span> A cruise itinerary map on a TV marks Hvar among ports from Rome to Venice.</figcaption>
+      </figure>
+    </div>
+  </main>
+  <div class="pager">
+    <a href="21.html">← Bari · 21</a>
+    <a href="23.html">Zadar · 23 →</a>
+  </div>
+  <footer>
+    <div>Silver Muse · SM260914010 · Civitavecchia (Rome) to Fusina (Venice)</div>
+    <div>Photographs from the trip.</div>
+  </footer>
+</div>
+<div class="lb" id="lb" role="dialog" aria-modal="true">
+  <button type="button" id="lb-x" aria-label="Close">×</button>
+  <img id="lb-img" alt="">
+</div>
+<script>
+
+const lb = document.getElementById('lb');
+const lbImg = document.getElementById('lb-img');
+document.querySelectorAll('a.shot').forEach(a => {
+  a.addEventListener('click', e => {
+    e.preventDefault();
+    lbImg.src = a.getAttribute('data-full');
+    lb.classList.add('open');
+  });
+});
+function closeLb() {
+  lb.classList.remove('open');
+  lbImg.removeAttribute('src');
+}
+document.getElementById('lb-x').addEventListener('click', closeLb);
+lb.addEventListener('click', e => { if (e.target === lb) closeLb(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLb(); });
+
+</script>
+</body>
+</html>

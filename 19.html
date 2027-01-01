@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kotor · 19 Sep 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy: #121a28;
+  --navy-2: #1c2a3f;
+  --ink: #1c1914;
+  --cream: #f3eee4;
+  --gold: #b8924a;
+  --gold-2: #d4b57a;
+  --muted: #6b6458;
+  --rule: rgba(184,146,74,.45);
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  background: #0c1118;
+  color: var(--ink);
+  font-family: Outfit, "Segoe UI", sans-serif;
+  font-weight: 400;
+  font-size: 15px;
+  line-height: 1.45;
+}
+a { color: inherit; }
+.page {
+  max-width: 1180px;
+  margin: 0 auto;
+  background: var(--cream);
+  min-height: 100vh;
+}
+.top {
+  background: var(--navy);
+  color: var(--cream);
+  padding: 18px 36px 0;
+}
+.crumb {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  align-items: center;
+  font-size: 11px;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  color: var(--gold-2);
+}
+.crumb a { text-decoration: none; border-bottom: 1px solid transparent; }
+.crumb a:hover { border-bottom-color: var(--gold-2); }
+.mast {
+  display: grid;
+  grid-template-columns: 140px 1fr auto;
+  gap: 28px;
+  padding: 28px 36px 32px;
+  align-items: end;
+}
+.meta .dow {
+  font-size: 11px;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: var(--gold-2);
+}
+.meta .date {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 72px;
+  line-height: .85;
+  font-weight: 600;
+  margin: 4px 0 0;
+}
+.place h1 {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-weight: 600;
+  font-size: 42px;
+  line-height: 1.05;
+  margin: 0 0 6px;
+}
+.place .country {
+  font-size: 12px;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 10px;
+}
+.place .note { color: #d9d1c3; max-width: 38em; font-size: 14.5px; margin: 0; }
+.side {
+  text-align: right;
+  font-size: 13px;
+  color: #c9c2b6;
+}
+.side .count {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 36px;
+  color: var(--cream);
+  display: block;
+  line-height: 1;
+}
+.navdays {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 14px 36px 16px;
+  background: var(--navy-2);
+}
+.navdays a, .navdays span {
+  display: inline-flex;
+  min-width: 44px;
+  height: 36px;
+  align-items: center;
+  justify-content: center;
+  padding: 0 10px;
+  text-decoration: none;
+  font-size: 12px;
+  letter-spacing: .08em;
+  color: #c9c2b6;
+  border: 1px solid rgba(212,181,122,.25);
+}
+.navdays a:hover { color: var(--cream); border-color: var(--gold-2); }
+.navdays .here {
+  background: var(--gold);
+  color: var(--navy);
+  border-color: var(--gold);
+  font-weight: 500;
+}
+.gallery {
+  padding: 28px 36px 48px;
+}
+.section-label {
+  font-size: 11px;
+  letter-spacing: .24em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin: 8px 0 14px;
+  font-weight: 500;
+}
+.grid {
+  columns: 3;
+  column-gap: 12px;
+}
+figure {
+  break-inside: avoid;
+  margin: 0 0 12px;
+  background: #e8e0d2;
+}
+figure a { display: block; }
+figure img {
+  width: 100%;
+  height: auto;
+  display: block;
+  vertical-align: middle;
+}
+figcaption {
+  padding: 8px 10px 12px;
+  font-size: 12.5px;
+  letter-spacing: .01em;
+  color: #4a453e;
+  line-height: 1.4;
+}
+figcaption .when {
+  display: block;
+  font-size: 11px;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 3px;
+}
+.pager {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 0 36px 40px;
+}
+.pager a {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  font-size: 12px;
+  color: var(--navy);
+  border-bottom: 1px solid var(--gold);
+}
+.pager .gone { visibility: hidden; }
+footer {
+  background: var(--navy);
+  color: #c9c2b6;
+  padding: 22px 36px 28px;
+  font-size: 12px;
+  letter-spacing: .06em;
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+}
+footer strong { color: var(--gold-2); font-weight: 500; }
+.lb {
+  position: fixed;
+  inset: 0;
+  background: rgba(12,17,24,.94);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  z-index: 20;
+}
+.lb.open { display: flex; }
+.lb img { max-width: min(96vw, 1400px); max-height: 92vh; }
+.lb button {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  min-width: 44px;
+  min-height: 44px;
+  background: transparent;
+  color: var(--cream);
+  border: 1px solid var(--gold);
+  font-size: 22px;
+  cursor: pointer;
+}
+@media (max-width: 900px) {
+  .mast { grid-template-columns: 1fr; gap: 12px; }
+  .side { text-align: left; }
+  .grid { columns: 2; }
+  .meta .date { font-size: 56px; }
+}
+@media (max-width: 560px) {
+  .grid { columns: 1; }
+  .top, .mast, .navdays, .gallery, .pager, footer { padding-left: 18px; padding-right: 18px; }
+}
+
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="top">
+    <div class="crumb">
+      <a href="index.html">Silver Muse · SM260914010</a>
+      <span>12–26 September 2026</span>
+    </div>
+    <div class="mast">
+      <div class="meta">
+        <div class="dow">Saturday</div>
+        <div class="date">19</div>
+      </div>
+      <div class="place">
+        <h1>Kotor</h1>
+        <div class="country">Montenegro</div>
+        <p class="note">First light on the bay: mountains in silhouette, the town a thin gold line on the water. Later the stone streets of the old town.</p>
+      </div>
+      <div class="side">
+        <span class="count">17</span>
+        photographs<br>08:00 – 19:00
+      </div>
+    </div>
+  </header>
+  <nav class="navdays" aria-label="Days">
+    <a href="12.html">12</a>
+    <a href="13.html">13</a>
+    <a href="14.html">14</a>
+    <a href="15.html">15</a>
+    <a href="16.html">16</a>
+    <a href="17.html">17</a>
+    <a href="18.html">18</a>
+    <span class="here">19</span>
+    <a href="20.html">20</a>
+    <a href="21.html">21</a>
+    <a href="22.html">22</a>
+    <a href="23.html">23</a>
+    <a href="24.html">24</a>
+    <a href="24-26.html">24–26</a>
+  </nav>
+  <main class="gallery">
+    <div class="grid">
+      
+<figure>
+        <a href="Photo%20Sep%2019%202026%2C%206%2020%2041%20AM.jpg" data-full="Photo%20Sep%2019%202026%2C%206%2020%2041%20AM.jpg" class="shot">
+          <img src="Photo%20Sep%2019%202026%2C%206%2020%2041%20AM.jpg" alt="A large white hillside cross stands above houses and brown, scorched-looking slopes." loading="lazy">
+        </a>
+        <figcaption><span class="when">6:20 am</span> A large white hillside cross stands above houses and brown, scorched-looking slopes.</figcaption>
+      </figure>      <figure>
+        <a href="Photo%20Sep%2019%202026%2C%206%2022%2025%20AM.jpg" data-full="Photo%20Sep%2019%202026%2C%206%2022%2025%20AM.jpg" class="shot">
+          <img src="Photo%20Sep%2019%202026%2C%206%2022%2025%20AM.jpg" alt="Sandy and Ronnie on the ship deck with friends." loading="lazy">
+        </a>
+        <figcaption><span class="when">6:22 am</span> Sandy and Ronnie on the ship deck with friends.</figcaption>
+      </figure>      <figure>
+        <a href="Photo%20Sep%2019%202026%2C%206%2024%2034%20AM.jpg" data-full="Photo%20Sep%2019%202026%2C%206%2024%2034%20AM.jpg" class="shot">
+          <img src="Photo%20Sep%2019%202026%2C%206%2024%2034%20AM.jpg" alt="Dawn light colors clouds over mountains and a still bay with a shoreline town." loading="lazy">
+        </a>
+        <figcaption><span class="when">6:24 am</span> Dawn light colors clouds over mountains and a still bay with a shoreline town.</figcaption>
+      </figure>      <figure>
+        <a href="Photo%20Sep%2019%202026%2C%206%2026%2048%20AM.jpg" data-full="Photo%20Sep%2019%202026%2C%206%2026%2048%20AM.jpg" class="shot">
+          <img src="Photo%20Sep%2019%202026%2C%206%2026%2048%20AM.jpg" alt="Yachts line a marina at dawn beneath pink clouds and dark mountain ridges." loading="lazy">
+        </a>
+        <figcaption><span class="when">6:26 am</span> Yachts line a marina at dawn beneath pink clouds and dark mountain ridges.</figcaption>
+      </figure>      <figure>
+        <a href="Photo%20Sep%2019%202026%2C%206%2046%2012%20AM.jpg" data-full="Photo%20Sep%2019%202026%2C%206%2046%2012%20AM.jpg" class="shot">
+          <img src="Photo%20Sep%2019%202026%2C%206%2046%2012%20AM.jpg" alt="Sunlit rocky mountains rise above a bay and hillside houses along the shore." loading="lazy">
+        </a>
+        <figcaption><span class="when">6:46 am</span> Sunlit rocky mountains rise above a bay and hillside houses along the shore.</figcaption>
+      </figure>      <figure>
+        <a href="Photo%20Sep%2019%202026%2C%206%2046%2033%20AM.jpg" data-full="Photo%20Sep%2019%202026%2C%206%2046%2033%20AM.jpg" class="shot">
+          <img src="Photo%20Sep%2019%202026%2C%206%2046%2033%20AM.jpg" alt="Our Lady of the Rocks church sits on a small islet in the Bay of Kotor." loading="lazy">
+        </a>
+        <figcaption><span class="when">6:46 am</span> Our Lady of the Rocks church sits on a small islet in the Bay of Kotor.</figcaption>
+      </figure>      <figure>
+        <a href="Photo%20Sep%2019%202026%2C%206%2046%2039%20AM.jpg" data-full="Photo%20Sep%2019%202026%2C%206%2046%2039%20AM.jpg" class="shot">
+          <img src="Photo%20Sep%2019%202026%2C%206%2046%2039%20AM.jpg" alt="Cypress trees and a walled church occupy Saint George Island in the Bay of Kotor." loading="lazy">
+        </a>
+        <figcaption><span class="when">6:46 am</span> Cypress trees and a walled church occupy Saint George Island in the Bay of Kotor.</figcaption>
+      </figure>      <figure>
+        <a href="Photo%20Sep%2019%202026%2C%206%2047%2004%20AM.jpg" data-full="Photo%20Sep%2019%202026%2C%206%2047%2004%20AM.jpg" class="shot">
+          <img src="Photo%20Sep%2019%202026%2C%206%2047%2004%20AM.jpg" alt="Red-roofed waterfront houses line a steep mountain above dark bay water from a ship rail." loading="lazy">
+        </a>
+        <figcaption><span class="when">6:47 am</span> Red-roofed waterfront houses line a steep mountain above dark bay water from a ship rail.</figcaption>
+      </figure>      <figure>
+        <a href="Photo%20Sep%2019%202026%2C%208%2020%2015%20AM.jpg" data-full="Photo%20Sep%2019%202026%2C%208%2020%2015%20AM.jpg" class="shot">
+          <img src="Photo%20Sep%2019%202026%2C%208%2020%2015%20AM.jpg" alt="A modern gray wall reads PORT OF KOTOR MONTENEGRO above metal barriers." loading="lazy">
+        </a>
+        <figcaption><span class="when">8:20 am</span> A modern gray wall reads PORT OF KOTOR MONTENEGRO above metal barriers.</figcaption>
+      </figure>      <figure>
+        <a href="Photo%20Sep%2019%202026%2C%2010%2031%2043%20AM.jpg" data-full="Photo%20Sep%2019%202026%2C%2010%2031%2043%20AM.jpg" class="shot">
+          <img src="Photo%20Sep%2019%202026%2C%2010%2031%2043%20AM.jpg" alt="Visitors stand before Kotor&#x27;s Cathedral of Saint Tryphon, its twin stone towers marked 1166 and 2016." loading="lazy">
+        </a>
+        <figcaption><span class="when">10:31 am</span> Visitors stand before Kotor&#x27;s Cathedral of Saint Tryphon, its twin stone towers marked 1166 and 2016.</figcaption>
+      </figure>      <figure>
+        <a href="Photo%20Sep%2019%202026%2C%2010%2039%2028%20AM.jpg" data-full="Photo%20Sep%2019%202026%2C%2010%2039%2028%20AM.jpg" class="shot">
+          <img src="Photo%20Sep%2019%202026%2C%2010%2039%2028%20AM.jpg" alt="A tabby-and-white cat sleeps on a wooden board beside a stone shop doorway." loading="lazy">
+        </a>
+        <figcaption><span class="when">10:39 am</span> A tabby-and-white cat sleeps on a wooden board beside a stone shop doorway.</figcaption>
+      </figure>      <figure>
+        <a href="Photo%20Sep%2019%202026%2C%2010%2046%2008%20AM.png" data-full="Photo%20Sep%2019%202026%2C%2010%2046%2008%20AM.png" class="shot">
+          <img src="Photo%20Sep%2019%202026%2C%2010%2046%2008%20AM.png" alt="A golden mosaic of a saint fills the pediment above a church door and round window." loading="lazy">
+        </a>
+        <figcaption><span class="when">10:46 am</span> A golden mosaic of a saint fills the pediment above a church door and round window.</figcaption>
+      </figure>      <figure>
+        <a href="Photo%20Sep%2019%202026%2C%2010%2054%2033%20AM.jpg" data-full="Photo%20Sep%2019%202026%2C%2010%2054%2033%20AM.jpg" class="shot">
+          <img src="Photo%20Sep%2019%202026%2C%2010%2054%2033%20AM.jpg" alt="Visitors walk a steep Kotor old-town lane toward fortress walls on the hill." loading="lazy">
+        </a>
+        <figcaption><span class="when">10:54 am</span> Visitors walk a steep Kotor old-town lane toward fortress walls on the hill.</figcaption>
+      </figure>      <figure>
+        <a href="Photo%20Sep%2019%202026%2C%2012%2001%2045%20PM.jpg" data-full="Photo%20Sep%2019%202026%2C%2012%2001%2045%20PM.jpg" class="shot">
+          <img src="Photo%20Sep%2019%202026%2C%2012%2001%2045%20PM.jpg" alt="Restaurant Conte sits below a tall stone clock tower against a rocky mountain." loading="lazy">
+        </a>
+        <figcaption><span class="when">12:01 pm</span> Restaurant Conte sits below a tall stone clock tower against a rocky mountain.</figcaption>
+      </figure>      <figure>
+        <a href="Photo%20Sep%2019%202026%2C%2012%2047%2016%20PM.jpg" data-full="Photo%20Sep%2019%202026%2C%2012%2047%2016%20PM.jpg" class="shot">
+          <img src="Photo%20Sep%2019%202026%2C%2012%2047%2016%20PM.jpg" alt="A bronze bust of Matija Zmajević, 1680-1735, stands before a stone doorway." loading="lazy">
+        </a>
+        <figcaption><span class="when">12:47 pm</span> A bronze bust of Matija Zmajević, 1680-1735, stands before a stone doorway.</figcaption>
+      </figure>      <figure>
+        <a href="Photo%20Sep%2019%202026%2C%2012%2048%2010%20PM.jpg" data-full="Photo%20Sep%2019%202026%2C%2012%2048%2010%20PM.jpg" class="shot">
+          <img src="Photo%20Sep%2019%202026%2C%2012%2048%2010%20PM.jpg" alt="An outdoor plaque in Perast profiles Matija Zmajević, Marko Martinović, and Tripo Kokolja." loading="lazy">
+        </a>
+        <figcaption><span class="when">12:48 pm</span> An outdoor plaque in Perast profiles Matija Zmajević, Marko Martinović, and Tripo Kokolja.</figcaption>
+      </figure>      <figure>
+        <a href="Photo%20Sep%2019%202026%2C%207%2024%2011%20PM.jpg" data-full="Photo%20Sep%2019%202026%2C%207%2024%2011%20PM.jpg" class="shot">
+          <img src="Photo%20Sep%2019%202026%2C%207%2024%2011%20PM.jpg" alt="Moonlight and town lights reflect on the bay beneath a dark mountain at night." loading="lazy">
+        </a>
+        <figcaption><span class="when">7:24 pm</span> Moonlight and town lights reflect on the bay beneath a dark mountain at night.</figcaption>
+      </figure>
+    </div>
+  </main>
+  <div class="pager">
+    <a href="18.html">← At sea · 18</a>
+    <a href="20.html">Dubrovnik · Medjugorje · 20 →</a>
+  </div>
+  <footer>
+    <div>Silver Muse · SM260914010 · Civitavecchia (Rome) to Fusina (Venice)</div>
+    <div>Photographs from the trip.</div>
+  </footer>
+</div>
+<div class="lb" id="lb" role="dialog" aria-modal="true">
+  <button type="button" id="lb-x" aria-label="Close">×</button>
+  <img id="lb-img" alt="">
+</div>
+<script>
+
+const lb = document.getElementById('lb');
+const lbImg = document.getElementById('lb-img');
+document.querySelectorAll('a.shot').forEach(a => {
+  a.addEventListener('click', e => {
+    e.preventDefault();
+    lbImg.src = a.getAttribute('data-full');
+    lb.classList.add('open');
+  });
+});
+function closeLb() {
+  lb.classList.remove('open');
+  lbImg.removeAttribute('src');
+}
+document.getElementById('lb-x').addEventListener('click', closeLb);
+lb.addEventListener('click', e => { if (e.target === lb) closeLb(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLb(); });
+
+</script>
+</body>
+</html>
